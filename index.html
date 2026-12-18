@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+if ('scrollRestoration' in history) history.scrollRestoration='manual'
+if (performance.getEntriesByType('navigation')[0]?.type==='reload' && location.hash)
+  history.replaceState(history.state,'',location.pathname+location.search)
+document.documentElement.classList.add('starting')
+</script>
+<title>Axiom Motorworks — BMW M4 Service</title>
+<link rel="stylesheet" href="studio.css"><script defer src="assets/gsap.min.js"></script><script defer src="assets/studio.js"></script></head>
+<body>
+<button id="sound" type="button" aria-label="Enable sound" aria-pressed="false" title="Enable sound"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 7v10M21 10v4"/><path class="mute" d="M3 21 21 3" stroke="#f4f9ff" stroke-width="5"/><path class="mute" d="M3 21 21 3"/></svg></button>
+<div id="loading" role="status" aria-label="Loading Axiom Motorworks">
+ <div class="draft"></div>
+ <div class="signature"><b>AXIOM</b><small>MOTORWORKS</small><i></i></div>
+ 
+ <div class="scan-title" aria-hidden="true"><span>IN MOTION</span><b>IN MOTION</b></div>
+ <div class="calibration" aria-hidden="true"><span>BMW M4</span><i></i><span>SCAN <strong>000%</strong></span></div>
+</div>
+<div id="journey"><div id="hero">
+<header><button id="menu"><span class="bars"></span> MENU</button>
+<button id="brand" data-step="0"><b>AXIOM</b><small>MOTORWORKS</small></button>
+<nav><a href="#services">Services</a><button class="pill" id="book">Plan a visit ↗</button></nav></header>
+<main>
+<div id="copy"><small id="label"></small><h1></h1></div>
+<div id="stage" aria-label="Interactive BMW M4. Drag horizontally to rotate."></div>
+<div id="hotspots"></div>
+<div id="steps"></div>
+<div id="details"></div>
+</main>
+<footer><div><strong id="counter"></strong><small id="name"></small></div>
+<button id="next"></button>
+<div class="arrows"><button id="playDrive" aria-label="Pause driving animation">Ⅱ</button><button id="back" aria-label="Previous step">←</button><button id="forward" aria-label="Next step">→</button></div></footer>
+</div></div>
+<div id="company">
+<section id="about">
+<small>01　/　About Axiom Motorworks</small>
+<h2>Tell us what feels different.<br><em>We’ll find out why.</em></h2>
+<div class="intro"><p>Axiom Motorworks is an independent workshop for performance cars and everyday drivers. From a vibration under braking to a warning light on the dash, we start with what you’ve noticed.</p>
+<p>We explain what we found, what needs attention now and what can wait. You review the estimate and decide which repairs to approve.</p></div>
+<a href="#services" class="pill">Explore our services　↓</a>
+</section>
+<section id="services">
+<div><small>02　/　Workshop services</small><h2>What needs<br><em>attention?</em></h2><p>Choose a symptom to explore a related service, or browse the full list.</p><div id="symptoms"></div></div>
+<div id="serviceRows"></div>
+</section>
+<section id="process">
+<small>03　/　Inside the workshop</small>
+<h2>From check-in <em>to handover.</em></h2>
+<div class="panels">
+<div><small>01　/　Intake</small><h3>Describe the symptoms</h3><p>Tell us when the issue started and whether it happens at a particular speed, temperature or point in your drive.</p></div>
+<div><small>02　/　Diagnosis</small><h3>Review the findings</h3><p>We inspect the affected systems and explain the options, parts and estimated cost.</p></div>
+<div><small>03　/　Repair</small><h3>Approve the work</h3><p>We complete the agreed repairs and check with you before adding any work.</p></div>
+<div><small>04　/　Handover</small><h3>Collect your car</h3><p>We verify the repair, walk you through the work and outline the next maintenance steps.</p></div>
+</div></section>
+<section id="visit">
+<div class="visit-grid">
+<div class="visit-copy"><small>04　/　Service request</small>
+<h2>Plan your<br><em>visit.</em></h2>
+<p>Select your services, tell us about your car and pick a time that works for you.</p>
+<ol id="progress"><li>Vehicle & services</li><li>Time & contact</li><li>Review & download</li></ol>
+</div>
+<form id="request" novalidate>
+<div class="form-heading"><small id="stepCount"></small><span>Preview only</span></div>
+<fieldset>
+<legend>What do you drive?</legend>
+<div class="fields vehicle">
+<label>Year<input name="year" type="number" min="1886" inputmode="numeric" placeholder="2022" required></label>
+<label>Make<input name="make" maxlength="42" placeholder="BMW" required></label>
+<label>Model<input name="model" maxlength="54" placeholder="M4" required></label>
+</div>
+<h3>Choose services</h3>
+<div id="choices"></div>
+<label>What have you noticed? <span>(optional)</span><textarea rows="2" name="notes" placeholder="For example, the steering wheel shakes when braking." maxlength="600"></textarea></label>
+</fieldset>
+<fieldset hidden>
+<legend>When works for you?</legend>
+<div class="fields">
+<label>Preferred date<input type="date" name="day" required></label>
+<label>Time preference<select name="time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label>
+</div>
+<h3>Contact details</h3>
+<label>Full name<input autocomplete="name" name="customer" required maxlength="80"></label>
+<div class="fields"><label>Contact by<select name="method"><option>Email</option><option>Phone</option></select></label>
+<label><span id="contactLabel">Email address</span><input name="contact" type="email" autocomplete="email" maxlength="100" required></label></div>
+</fieldset>
+<fieldset hidden><legend>Review your request</legend><div id="review"></div></fieldset>
+<p id="privacy">Your details stay in this tab. Download a copy for your records. No appointment will be booked.</p>
+<div class="form-actions"><button type="button" id="previous">← Back</button><button type="submit" class="pill" id="continue">Continue →</button></div>
+<div role="status" id="status"></div><button hidden id="clear" type="button">Start a new request</button>
+</form>
+</div></section>
+<section id="faq"><div><small>05　/　Before your visit</small><h2>Common<br><em>questions.</em></h2></div>
+<div>
+<details><summary>What if I don’t know which service I need?</summary><div><p>Choose “Help me decide” and describe what you’ve noticed, including when it happens. The workshop can use that information to plan an inspection.</p></div></details>
+<details><summary>Will I get an estimate before repairs?</summary><div><p>The workshop reviews the inspection findings and estimated costs with you before you approve any work. The visit summary is not a quote.</p></div></details>
+<details><summary>What should I bring?</summary><div><p>Bring your keys, relevant service records and your visit summary. If you have photos of dashboard messages, bring those too.</p></div></details>
+<details><summary>Does this confirm an appointment?</summary><div><p>No. This demo creates a personal copy of your request. It doesn’t check availability, send your details or take payment.</p></div></details>
+</div></section>
+<div class="end"><b>AXIOM MOTORWORKS</b><a href="#services">Services</a><a href="#visit">Plan a visit</a><a href="credits.txt" target="_blank">Credits</a><button data-step="0">Back to top ↑</button></div>
+</div>
+<dialog><button id="close" aria-label="Close">×</button><article></article></dialog>
+</body></html>
+
+

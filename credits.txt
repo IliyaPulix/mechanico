@@ -1,0 +1,40 @@
+BMW M4 Competition M Package
+Author: 𝙎𝙍𝙏 𝙋𝙚𝙧𝙛𝙤𝙧𝙢𝙖𝙣𝙘𝙚™ (https://sketchfab.com/TheRealSRT)
+https://sketchfab.com/3d-models/bmw-m4-competition-m-package-5c0a2dafb1ad408d9fc9eeef9aee531b
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Optimized GLB with Meshopt and WebP from https://github.com/lukaizj/car-mod-saas/tree/main/public/models
+Changes here include paint, grouping, animated separation and illustrative mechanical additions.
+Independent design concept. No affiliation with BMW.
+
+Service references
+https://www.firestonecompleteautocare.com/repair/car/
+https://www.meineke.com/services/brake-repair/
+
+Inter: see assets/inter-license.txt
+GSAP: see assets/gsap.min.js
+Meshoptimizer Copyright (C) 2016-2024 by Arseny Kapoulkine (MIT)
+Three.js and Meshoptimizer MIT license follows.
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+Daylight edition uses a welded, reordered Meshopt derivative without unused material maps and attributes. Workshop references include https://www.eraautosac.com/ and https://www.pmwonline.com/
+Nordic edition restores the M4 Light mesh with hidden cabin pieces skipped at runtime. Includes original procedural architecture and a tracking camera.
+
